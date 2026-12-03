@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send, CheckCircle2, Phone, Mail, ShieldCheck } from 'lucide-react';
+import { X, Send, CheckCircle2, Phone, ShieldCheck } from 'lucide-react';
 import { useQuoteModal } from '../../context/QuoteModalContext';
 import { companyDetails } from '../../data/companyData';
 import Button from '../common/Button';
@@ -27,7 +27,6 @@ export default function QuoteModal() {
     }
   }, [initialModel]);
 
-  // Lock background scroll when modal is active
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -84,30 +83,26 @@ export default function QuoteModal() {
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-          {/* Backdrop with blur */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeQuoteModal}
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/80"
           />
 
-          {/* Modal Container */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 15 }}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 15 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="relative w-full max-w-2xl bg-white rounded-3xl border border-sky-300 shadow-[0_25px_60px_-15px_rgba(14,165,233,0.35)] overflow-hidden z-10 my-8"
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.2 }}
+            className="relative w-full max-w-2xl bg-[#101218] border border-[#1F1F1F] shadow-[0_4px_10px_-2px_rgba(0,0,0,0.4)] overflow-hidden z-10 my-8"
           >
-            {/* Top Bar Accent */}
-            <div className="h-2 bg-gradient-to-r from-sky-400 via-sky-300 to-sky-500 w-full" />
+            <div className="h-1 bg-[#000080] w-full" />
 
-            {/* Close Button */}
             <button
               onClick={closeQuoteModal}
-              className="absolute top-5 right-5 p-2 rounded-full bg-slate-100 text-black hover:bg-sky-100 hover:text-sky-700 transition-colors cursor-pointer"
+              className="absolute top-5 right-5 p-2 bg-black border border-[#1F1F1F] text-white hover:border-[#4175FC] transition-colors cursor-pointer"
               aria-label="Close dialog"
             >
               <X className="w-5 h-5" />
@@ -116,17 +111,17 @@ export default function QuoteModal() {
             <div className="p-6 sm:p-8">
               {isSubmitted ? (
                 <div className="text-center py-10 space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center mx-auto shadow-md">
+                  <div className="w-16 h-16 bg-[#000080] text-white flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h3 className="text-2xl font-bold text-black font-heading">
-                    RFQ Received Successfully!
+                  <h3 className="text-[23px] font-bold text-white uppercase">
+                    RFQ Received Successfully
                   </h3>
-                  <p className="text-sm text-black max-w-md mx-auto font-medium">
-                    Thank you, <strong className="text-black">{formData.fullName}</strong>. SRA Industries has received your machinery request. Our applications engineer will follow up promptly.
+                  <p className="text-[15px] text-[#F6F7F8]/80 max-w-md mx-auto">
+                    Thank you, <strong className="text-white">{formData.fullName}</strong>. SRA Industries has received your machinery request. Our applications engineer will follow up promptly.
                   </p>
-                  <div className="pt-2 text-xs font-mono text-black font-bold">
-                    Direct Factory Phone: <span className="text-sky-700">{companyDetails.mobile}</span>
+                  <div className="pt-2 text-[14px] text-white font-bold">
+                    Direct Factory Phone: <span className="text-[#4175FC]">{companyDetails.mobile}</span>
                   </div>
                   <div className="pt-4">
                     <Button variant="secondary" size="md" onClick={closeQuoteModal}>
@@ -137,21 +132,21 @@ export default function QuoteModal() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                   <div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 text-black text-xs font-mono font-bold uppercase tracking-wider border border-sky-300 mb-2">
-                      <ShieldCheck className="w-3.5 h-3.5 text-sky-500" />
+                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-black border border-[#1F1F1F] text-[#4175FC] text-[12px] font-bold uppercase tracking-wider mb-2">
+                      <ShieldCheck className="w-3.5 h-3.5" />
                       Instant Technical Quotation
                     </div>
-                    <h3 className="text-2xl font-extrabold text-black font-heading">
+                    <h3 className="text-[23px] font-bold text-white uppercase">
                       Request SRA Machinery Quotation (RFQ)
                     </h3>
-                    <p className="text-xs text-black/70 mt-1 font-medium">
+                    <p className="text-[14px] text-[#F6F7F8]/70 mt-1">
                       Fill out your mineral specifications below to get accurate pricing and sizing guidance.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                     <div>
-                      <label className="block text-xs font-black text-black uppercase tracking-wider mb-1 font-mono">
+                      <label className="block text-[13px] font-bold text-white uppercase tracking-wider mb-1">
                         Full Name *
                       </label>
                       <input
@@ -160,13 +155,13 @@ export default function QuoteModal() {
                         value={formData.fullName}
                         onChange={handleChange}
                         placeholder="John Doe"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 text-black text-sm focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 font-medium"
+                        className="w-full px-4 py-2.5 bg-black border border-[#1F1F1F] text-white text-[15px] focus:outline-none focus:border-[#4175FC]"
                       />
-                      {errors.fullName && <p className="text-xs text-red-600 mt-1 font-bold">{errors.fullName}</p>}
+                      {errors.fullName && <p className="text-xs text-[#4175FC] mt-1 font-bold">{errors.fullName}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-xs font-black text-black uppercase tracking-wider mb-1 font-mono">
+                      <label className="block text-[13px] font-bold text-white uppercase tracking-wider mb-1">
                         Mobile Number *
                       </label>
                       <input
@@ -175,15 +170,15 @@ export default function QuoteModal() {
                         value={formData.mobile}
                         onChange={handleChange}
                         placeholder="+91 98765 43210"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 text-black text-sm focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 font-medium"
+                        className="w-full px-4 py-2.5 bg-black border border-[#1F1F1F] text-white text-[15px] focus:outline-none focus:border-[#4175FC]"
                       />
-                      {errors.mobile && <p className="text-xs text-red-600 mt-1 font-bold">{errors.mobile}</p>}
+                      {errors.mobile && <p className="text-xs text-[#4175FC] mt-1 font-bold">{errors.mobile}</p>}
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-black text-black uppercase tracking-wider mb-1 font-mono">
+                      <label className="block text-[13px] font-bold text-white uppercase tracking-wider mb-1">
                         Email Address *
                       </label>
                       <input
@@ -192,20 +187,20 @@ export default function QuoteModal() {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="john@example.com"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 text-black text-sm focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 font-medium"
+                        className="w-full px-4 py-2.5 bg-black border border-[#1F1F1F] text-white text-[15px] focus:outline-none focus:border-[#4175FC]"
                       />
-                      {errors.email && <p className="text-xs text-red-600 mt-1 font-bold">{errors.email}</p>}
+                      {errors.email && <p className="text-xs text-[#4175FC] mt-1 font-bold">{errors.email}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-xs font-black text-black uppercase tracking-wider mb-1 font-mono">
+                      <label className="block text-[13px] font-bold text-white uppercase tracking-wider mb-1">
                         Model Preference
                       </label>
                       <select
                         name="millModel"
                         value={formData.millModel}
                         onChange={handleChange}
-                        className="w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 text-black text-sm focus:outline-none focus:border-sky-500 font-medium"
+                        className="w-full px-4 py-2.5 bg-black border border-[#1F1F1F] text-white text-[15px] focus:outline-none focus:border-[#4175FC]"
                       >
                         <option value="BM3">BM3 (3 Rollers • 12" • 100 kg - 1.5 T/hr)</option>
                         <option value="BM4">BM4 (4 Rollers • 12" • 300 kg - 2.5 T/hr)</option>
@@ -217,7 +212,7 @@ export default function QuoteModal() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-black text-black uppercase tracking-wider mb-1 font-mono">
+                    <label className="block text-[13px] font-bold text-white uppercase tracking-wider mb-1">
                       Mineral Type & Target Fineness / Mesh *
                     </label>
                     <textarea
@@ -226,14 +221,14 @@ export default function QuoteModal() {
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="e.g. Grinding Calcite, Dolomite, Barite or Limestone to 300 mesh at 2 tons/hr..."
-                      className="w-full px-4 py-2.5 rounded-xl bg-white border border-sky-200 text-black text-sm focus:outline-none focus:border-sky-500 font-medium"
+                      className="w-full px-4 py-2.5 bg-black border border-[#1F1F1F] text-white text-[15px] focus:outline-none focus:border-[#4175FC]"
                     ></textarea>
-                    {errors.message && <p className="text-xs text-red-600 mt-1 font-bold">{errors.message}</p>}
+                    {errors.message && <p className="text-xs text-[#4175FC] mt-1 font-bold">{errors.message}</p>}
                   </div>
 
                   <div className="pt-2 flex flex-col sm:flex-row gap-3 items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs text-black/70 font-mono">
-                      <Phone className="w-3.5 h-3.5 text-sky-500" />
+                    <div className="flex items-center gap-2 text-[14px] text-white/70">
+                      <Phone className="w-3.5 h-3.5 text-[#4175FC]" />
                       <span>{companyDetails.phoneDisplay}</span>
                     </div>
 

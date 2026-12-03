@@ -1,10 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  ArrowRight, 
-  Sliders, 
-  FileText 
-} from 'lucide-react';
+import { ArrowRight, Sliders, FileText } from 'lucide-react';
 import { bmSeriesComparison, capacityDisclaimer, catalogueGallery } from '../data/companyData';
 import SectionHeading from '../components/common/SectionHeading';
 import GlassCard from '../components/common/GlassCard';
@@ -20,10 +16,9 @@ export default function Services() {
     : bmSeriesComparison.filter(m => m.model === selectedModel);
 
   return (
-    <div className="py-16 sm:py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div className="py-16 sm:py-24 bg-black">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-8">
         
-        {/* Header */}
         <SectionHeading
           badge="Product Catalogue"
           title="BM SERIES – MODEL COMPARISON & MACHINE SPECIFICATIONS"
@@ -32,13 +27,13 @@ export default function Services() {
         />
 
         {/* Model Tabs Filter */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
           <button
             onClick={() => setSelectedModel('all')}
-            className={`px-5 py-2.5 rounded-xl text-xs font-black tracking-wide transition-all cursor-pointer ${
+            className={`px-6 py-2.5 rounded-full text-[14px] font-bold transition-colors cursor-pointer ${
               selectedModel === 'all'
-                ? 'bg-sky-400 text-black shadow-[0_4px_16px_rgba(56,189,248,0.4)] border border-sky-300'
-                : 'bg-white text-black border border-sky-200 hover:border-sky-400 shadow-sm'
+                ? 'bg-[#000080] text-white'
+                : 'bg-[#101218] text-white/70 border border-[#1F1F1F] hover:text-white hover:border-[#4175FC]'
             }`}
           >
             All Models (BM3, BM4, BM6, BM8)
@@ -47,10 +42,10 @@ export default function Services() {
             <button
               key={m.model}
               onClick={() => setSelectedModel(m.model)}
-              className={`px-5 py-2.5 rounded-xl text-xs font-black tracking-wide transition-all cursor-pointer ${
+              className={`px-6 py-2.5 rounded-full text-[14px] font-bold transition-colors cursor-pointer ${
                 selectedModel === m.model
-                  ? 'bg-sky-400 text-black shadow-[0_4px_16px_rgba(56,189,248,0.4)] border border-sky-300'
-                  : 'bg-white text-black border border-sky-200 hover:border-sky-400 shadow-sm'
+                  ? 'bg-[#000080] text-white'
+                  : 'bg-[#101218] text-white/70 border border-[#1F1F1F] hover:text-white hover:border-[#4175FC]'
               }`}
             >
               Model {m.model}
@@ -63,52 +58,52 @@ export default function Services() {
           {filteredModels.map((item, index) => (
             <motion.div
               key={item.model}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
             >
-              <GlassCard glow className="p-8 h-full flex flex-col justify-between">
+              <GlassCard className="p-8 h-full flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between pb-4 border-b border-sky-100 mb-6">
+                  <div className="flex items-center justify-between pb-4 border-b border-[#1F1F1F] mb-6">
                     <div>
-                      <h3 className="text-3xl font-extrabold text-black font-heading">
+                      <h3 className="text-[28px] font-bold text-white uppercase">
                         {item.model}
                       </h3>
-                      <span className="text-xs text-black/70 font-semibold">
+                      <span className="text-[13px] text-[#F6F7F8]/60">
                         Raymond-Type Roller Mill
                       </span>
                     </div>
-                    <span className="px-3.5 py-1.5 rounded-lg bg-sky-100 text-black text-xs font-black font-mono border border-sky-300">
+                    <span className="px-3.5 py-1.5 bg-[#000080] text-white text-[13px] font-bold">
                       {item.rollerConfiguration}
                     </span>
                   </div>
 
                   {/* Specification Table */}
-                  <div className="space-y-3.5 text-sm mb-6">
-                    <div className="flex justify-between items-center py-1.5 border-b border-sky-50">
-                      <span className="text-black/70 font-medium">Roller Configuration</span>
-                      <span className="font-bold text-black font-mono">{item.rollerConfiguration}</span>
+                  <div className="space-y-3.5 text-[15px] mb-6">
+                    <div className="flex justify-between items-center py-1.5 border-b border-[#1F1F1F]">
+                      <span className="text-[#F6F7F8]/65">Roller Configuration</span>
+                      <span className="font-bold text-white">{item.rollerConfiguration}</span>
                     </div>
-                    <div className="flex justify-between items-center py-1.5 border-b border-sky-50">
-                      <span className="text-black/70 font-medium">Roll Size</span>
-                      <span className="font-bold text-black font-mono">{item.rollSize}</span>
+                    <div className="flex justify-between items-center py-1.5 border-b border-[#1F1F1F]">
+                      <span className="text-[#F6F7F8]/65">Roll Size</span>
+                      <span className="font-bold text-white">{item.rollSize}</span>
                     </div>
-                    <div className="flex justify-between items-center py-1.5 border-b border-sky-50">
-                      <span className="text-black/70 font-medium">Bull Ring Size</span>
-                      <span className="font-bold text-black font-mono">{item.bullRingSize}</span>
+                    <div className="flex justify-between items-center py-1.5 border-b border-[#1F1F1F]">
+                      <span className="text-[#F6F7F8]/65">Bull Ring Size</span>
+                      <span className="font-bold text-white">{item.bullRingSize}</span>
                     </div>
-                    <div className="flex justify-between items-center py-1.5 border-b border-sky-50">
-                      <span className="text-black/70 font-medium">Production Capacity</span>
-                      <span className="font-black text-sky-700 font-mono text-base">{item.capacity}</span>
+                    <div className="flex justify-between items-center py-1.5 border-b border-[#1F1F1F]">
+                      <span className="text-[#F6F7F8]/65">Production Capacity</span>
+                      <span className="font-bold text-[#4175FC]">{item.capacity}</span>
                     </div>
-                    <div className="flex justify-between items-center py-1.5 border-b border-sky-50">
-                      <span className="text-black/70 font-medium">Application</span>
-                      <span className="font-bold text-black">{item.application}</span>
+                    <div className="flex justify-between items-center py-1.5 border-b border-[#1F1F1F]">
+                      <span className="text-[#F6F7F8]/65">Application</span>
+                      <span className="font-bold text-white">{item.application}</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-sky-100 flex flex-col sm:flex-row gap-3">
+                <div className="pt-4 border-t border-[#1F1F1F]">
                   <Button
                     variant="primary"
                     size="md"
@@ -125,12 +120,12 @@ export default function Services() {
         </div>
 
         {/* Capacity Notes */}
-        <div className="p-6 rounded-2xl bg-white border border-sky-200 shadow-[0_8px_25px_rgba(14,165,233,0.15)] max-w-4xl mx-auto mb-20 text-black text-sm leading-relaxed">
-          <h4 className="font-bold text-black mb-1 flex items-center gap-2">
-            <Sliders className="w-4 h-4 text-sky-500" />
+        <div className="p-6 bg-[#101218] border border-[#1F1F1F] max-w-4xl mx-auto mb-20 text-[#F6F7F8]/80 text-[14px] leading-[1.86]">
+          <h4 className="font-bold text-white mb-1 flex items-center gap-2 uppercase">
+            <Sliders className="w-4 h-4 text-[#4175FC]" />
             Operating Capacity Guidance
           </h4>
-          <p className="text-black/85 font-medium">{capacityDisclaimer}</p>
+          <p>{capacityDisclaimer}</p>
         </div>
 
         {/* Complete Component Gallery from Catalogue */}
@@ -144,16 +139,18 @@ export default function Services() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {catalogueGallery.map((img) => (
-              <GlassCard key={img.id} interactive className="p-3">
-                <div className="rounded-xl overflow-hidden border border-sky-200 h-64 mb-3 bg-white">
+              <GlassCard key={img.id} interactive className="p-0">
+                <div className="border-b border-[#1F1F1F] h-64 bg-black">
                   <img
                     src={img.image}
                     alt={img.title}
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                    className="w-full h-full object-cover"
                   />
                 </div>
-                <h4 className="font-bold text-black text-sm mb-1">{img.title}</h4>
-                <p className="text-xs text-black/70 font-medium">{img.caption}</p>
+                <div className="p-4">
+                  <h4 className="font-bold text-white text-[15px] mb-1">{img.title}</h4>
+                  <p className="text-[13px] text-[#F6F7F8]/70">{img.caption}</p>
+                </div>
               </GlassCard>
             ))}
           </div>

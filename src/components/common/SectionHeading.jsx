@@ -14,22 +14,22 @@ export default function SectionHeading({
   };
 
   return (
-    <div className={`flex flex-col max-w-3xl mb-12 sm:mb-16 ${alignmentClasses[align]} ${className}`}>
+    <div className={`flex flex-col max-w-3xl mb-11 sm:mb-13 ${alignmentClasses[align]} ${className}`}>
       {badge && (
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white text-black text-xs font-extrabold uppercase tracking-wider mb-4 border border-sky-300 shadow-[0_4px_12px_rgba(56,189,248,0.25)]">
-          <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#101218] border border-[#1F1F1F] text-[#4175FC] text-[14px] font-bold uppercase tracking-wider mb-4">
+          <span className="w-1.5 h-1.5 bg-[#4175FC]" />
           {badge}
         </div>
       )}
 
       {title && (
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-black leading-tight">
+        <h2 className="text-[28px] sm:text-[34px] md:text-[36px] font-bold uppercase text-white leading-[1.2] tracking-normal">
           {title}
         </h2>
       )}
 
       {subtitle && (
-        <p className="mt-4 text-base sm:text-lg text-black/85 leading-relaxed max-w-2xl font-medium">
+        <p className="mt-4 text-[14px] sm:text-[15px] text-[#F6F7F8]/80 leading-[1.86] max-w-2xl font-normal">
           {subtitle}
         </p>
       )}

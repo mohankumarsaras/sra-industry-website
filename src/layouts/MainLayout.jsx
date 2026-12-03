@@ -11,15 +11,15 @@ export default function MainLayout() {
 
   return (
     <QuoteModalProvider>
-      <div className="flex flex-col min-h-screen bg-[#f0f9ff] text-black">
+      <div className="flex flex-col min-h-screen bg-black text-[#F6F7F8]">
         <Navbar />
         <main className="flex-grow">
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
+              exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: 'easeInOut' }}
             >
               <Outlet />
@@ -27,7 +27,6 @@ export default function MainLayout() {
           </AnimatePresence>
         </main>
         <Footer />
-        {/* Contact/Quote Modal Popup */}
         <QuoteModal />
       </div>
     </QuoteModalProvider>

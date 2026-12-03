@@ -7,8 +7,8 @@ import { typicalApplications } from '../data/companyData';
 
 export default function WhyChooseUsSection() {
   return (
-    <section className="py-20 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section className="py-14 sm:py-20 bg-[#101218] border-b border-[#1F1F1F]">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
         <SectionHeading
           badge="Industrial Use Cases"
           title="Typical Applications"
@@ -16,30 +16,30 @@ export default function WhyChooseUsSection() {
           align="center"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {typicalApplications.map((app, index) => (
             <motion.div
               key={app.title}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
             >
-              <GlassCard interactive className="h-full flex flex-col justify-between p-8">
+              <GlassCard interactive className="h-full flex flex-col justify-between p-8 bg-black">
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-sky-400 text-black flex items-center justify-center mb-6 shadow-[0_4px_12px_rgba(56,189,248,0.4)] border border-sky-300">
+                  <div className="w-12 h-12 bg-[#000080] text-white flex items-center justify-center mb-6">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-bold text-black mb-3 font-heading">
+                  <h3 className="text-[20px] font-bold text-white mb-3">
                     {app.title}
                   </h3>
-                  <p className="text-sm text-black/80 leading-relaxed font-normal">
+                  <p className="text-[15px] text-[#F6F7F8]/75 leading-[1.86] font-normal">
                     {app.desc}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-sky-100">
-                  <span className="text-xs font-mono font-bold text-sky-600 uppercase tracking-wider">
+                <div className="mt-6 pt-4 border-t border-[#1F1F1F]">
+                  <span className="text-[12px] font-bold text-[#4175FC] uppercase tracking-wider">
                     BM Series Application
                   </span>
                 </div>
