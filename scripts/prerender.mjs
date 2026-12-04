@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { servicesCatalog, bmSeriesComparison, buyerFaqs } from '../src/data/companyData.js';
+import { servicesCatalog, bmSeriesComparison, buyerFaqs, productsCatalog, mineralsCatalog } from '../src/data/companyData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -137,6 +137,56 @@ const routes = [
               ],
             }))
           : []),
+      ],
+    },
+  })),
+  {
+    path: '/bm-series-comparison',
+    outFile: path.join('bm-series-comparison', 'index.html'),
+    title: 'BM Series Raymond Mill Comparison | BM3-BM8 | SRA Industries',
+    description:
+      'Compare BM3, BM4, BM6, and BM8 Raymond roller mills by roller count, roll size, bull ring diameter, and hourly capacity (100 kg to 12 T/hr).',
+    robots: 'index, follow',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'BM Series Raymond Roller Mill Models',
+      itemListElement: bmSeriesComparison.map((m, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: `${m.model} Raymond Roller Mill`,
+        url: `${siteUrl}/products/${m.model.toLowerCase()}-raymond-mill`,
+      })),
+    },
+  },
+  ...productsCatalog.map((product) => ({
+    path: `/products/${product.id}`,
+    outFile: path.join('products', product.id, 'index.html'),
+    title: product.seoTitle,
+    description: product.seoDescription,
+    robots: 'index, follow',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.name,
+      description: product.seoDescription,
+      brand: { '@type': 'Brand', name: 'SRA Industries' },
+      manufacturer: { '@id': `${siteUrl}/#organization` },
+    },
+  })),
+  ...mineralsCatalog.map((mineral) => ({
+    path: `/minerals/${mineral.id}`,
+    outFile: path.join('minerals', mineral.id, 'index.html'),
+    title: mineral.seoTitle,
+    description: mineral.seoDescription,
+    robots: 'index, follow',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: `${siteUrl}/services` },
+        { '@type': 'ListItem', position: 3, name: `${mineral.mineral} Grinding`, item: `${siteUrl}/minerals/${mineral.id}` },
       ],
     },
   })),

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Mail, ShieldCheck } from 'lucide-react';
+import { Phone, Mail, ShieldCheck, MessageCircle } from 'lucide-react';
 import GlassCard from '../components/common/GlassCard';
 import Button from '../components/common/Button';
 import { companyDetails } from '../data/companyData';
@@ -56,6 +56,15 @@ export default function ContactCTASection() {
                 <Button variant="secondary" size="lg" className="w-full">
                   Call Factory Directly
                 </Button>
+              </a>
+              <a
+                href="https://wa.me/917904993403?text=Hello%20SRA%20Industries%2C%20I%20would%20like%20a%20quote%20for%20mineral%20grinding%20machinery."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#FACC15] text-black text-sm font-bold shadow-md hover:bg-black hover:text-white transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp Enquiry</span>
               </a>
             </div>
 
