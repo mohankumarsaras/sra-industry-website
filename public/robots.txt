@@ -1,8 +1,4 @@
 User-agent: *
 Allow: /
 
-# Disallow internal build artifacts
-Disallow: /dist/
-
-# Sitemap location
 Sitemap: https://sraindustries.in/sitemap.xml

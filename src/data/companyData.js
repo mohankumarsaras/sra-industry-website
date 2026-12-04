@@ -253,3 +253,50 @@ export const servicesCatalog = [
     hasBmSeries: false,
   },
 ];
+
+export const mineralApplications = [
+  {
+    mineral: 'Calcite & Limestone',
+    usage: 'Fine powder grinding for paint, plastic, rubber, and construction fillers using BM3–BM8 Raymond roller mills.',
+  },
+  {
+    mineral: 'Barite & Dolomite',
+    usage: 'Controlled mesh grinding for drilling mud, glass, ceramics, and industrial filler applications.',
+  },
+  {
+    mineral: 'Magnesite & Bentonite',
+    usage: 'Consistent particle size reduction for refractory, foundry, and agricultural mineral processing.',
+  },
+  {
+    mineral: 'Iron Ore & Hard Minerals',
+    usage: 'Primary jaw crushing followed by ball mill or roller mill grinding based on feed hardness and target capacity.',
+  },
+];
+
+export const buyerFaqs = [
+  {
+    question: 'Which BM model suits 5 tons/hour of limestone or calcite?',
+    answer:
+      'The BM6 (3 Rollers, 20-inch roll size, 1385 mm bull ring, 1 to 8 tons/hour capacity) or BM8 (4 Rollers, 20-inch roll size, 1700 mm bull ring, 2 to 12 tons/hour capacity) are suited for 5 tons/hour depending on feed size, moisture, and required mesh fineness.',
+  },
+  {
+    question: 'What is the difference between 3-roller and 4-roller Raymond mills?',
+    answer:
+      'In the BM Series, BM3 (12-inch rolls, 880 mm bull ring) and BM6 (20-inch rolls, 1385 mm bull ring) use 3 rollers, while BM4 (12-inch rolls, 1000 mm bull ring) and BM8 (20-inch rolls, 1700 mm bull ring) use 4 rollers for higher throughput.',
+  },
+  {
+    question: 'What minerals can be ground in SRA Industries BM Series mills?',
+    answer:
+      'Our Raymond-type roller mills and grinding plants are used for calcite, barite, limestone, magnesite, dolomite, bentonite, iron ore, and other suitable industrial minerals.',
+  },
+  {
+    question: 'Does SRA Industries provide erection and commissioning?',
+    answer:
+      'Yes. We provide end-to-end erection, mechanical alignment, commissioning, trial runs, and machine running support across India.',
+  },
+  {
+    question: 'How do I request a quotation for a mineral grinding plant?',
+    answer:
+      'Share your mineral type, feed size, moisture level, required output mesh, and target tons/hour via our RFQ form or call +91 79049 93403.',
+  },
+];

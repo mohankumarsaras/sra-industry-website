@@ -1,8 +1,8 @@
 import React from 'react';
 
 /**
- * Clean Text-Based SVG Logo for SRA Industry
- * Displays "SRA" on top and "INDUSTRY" below
+ * Clean Text-Based SVG Logo for SRA Industries
+ * Displays "SRA" on top and "INDUSTRIES" below
  */
 export default function SraLogo({ className = 'h-11 w-auto', variant = 'black' }) {
   const isWhite = variant === 'white';
@@ -17,7 +17,7 @@ export default function SraLogo({ className = 'h-11 w-auto', variant = 'black' }
       className={className}
       fill="none"
       role="img"
-      aria-label="SRA Industry Logo"
+      aria-label="SRA Industries Logo"
     >
       {/* Top "SRA" */}
       <text
@@ -34,9 +34,9 @@ export default function SraLogo({ className = 'h-11 w-auto', variant = 'black' }
       </text>
 
       {/* Subtle Divider Line */}
-      <rect x="26" y="42" width="128" height="2" rx="1" fill={lineColor} />
+      <rect x="20" y="42" width="140" height="2" rx="1" fill={lineColor} />
 
-      {/* Bottom "INDUSTRY" */}
+      {/* Bottom "INDUSTRIES" */}
       <text
         x="90"
         y="60"
@@ -45,9 +45,9 @@ export default function SraLogo({ className = 'h-11 w-auto', variant = 'black' }
         fontFamily="Montserrat, sans-serif"
         fontWeight="700"
         fontSize="13"
-        letterSpacing="6"
+        letterSpacing="4.5"
       >
-        INDUSTRY
+        INDUSTRIES
       </text>
     </svg>
   );

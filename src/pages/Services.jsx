@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, FileText } from 'lucide-react';
 import { servicesCatalog } from '../data/companyData';
+import Seo from '../components/common/Seo';
 import SectionHeading from '../components/common/SectionHeading';
 import GlassCard from '../components/common/GlassCard';
 import Button from '../components/common/Button';
@@ -18,8 +19,23 @@ export default function Services() {
     }
   };
 
+  const servicesSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://sraindustries.in/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://sraindustries.in/services' },
+    ],
+  };
+
   return (
     <div className="py-16 sm:py-24 bg-[#FACC15]">
+      <Seo
+        title="Mineral Grinding Machinery & Services | SRA Industries"
+        description="Explore BM Series Raymond roller mills, jaw crushers, ball mills, vibrators, screeners, conveyors, and plant commissioning by SRA Industries."
+        path="/services"
+        jsonLd={servicesSchema}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeading

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, Mail, MapPin, Globe, Send, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { companyDetails } from '../data/companyData';
+import Seo from '../components/common/Seo';
 import SectionHeading from '../components/common/SectionHeading';
 import GlassCard from '../components/common/GlassCard';
 import Button from '../components/common/Button';
@@ -56,8 +57,32 @@ export default function Contact() {
     }, 700);
   };
 
+  const contactSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ContactPage',
+        name: 'Contact SRA Industries',
+        url: 'https://sraindustries.in/contact',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://sraindustries.in/' },
+          { '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://sraindustries.in/contact' },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="py-16 sm:py-24 bg-[#FACC15]">
+      <Seo
+        title="Contact SRA Industries | Salem Factory & RFQ"
+        description="Contact SRA Industries in Salem, Tamil Nadu for Raymond roller mill quotations, jaw crushers, and mineral processing plant enquiries."
+        path="/contact"
+        jsonLd={contactSchema}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeading

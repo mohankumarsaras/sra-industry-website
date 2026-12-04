@@ -7,6 +7,7 @@ import {
   bmSeriesComparison,
   capacityDisclaimer,
 } from '../data/companyData';
+import Seo from '../components/common/Seo';
 import SectionHeading from '../components/common/SectionHeading';
 import GlassCard from '../components/common/GlassCard';
 import Button from '../components/common/Button';
@@ -44,8 +45,52 @@ export default function ServiceDetail() {
       ? bmSeriesComparison
       : bmSeriesComparison.filter((m) => m.model === selectedModel);
 
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://sraindustries.in/' },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://sraindustries.in/services' },
+          { '@type': 'ListItem', position: 3, name: service.title, item: `https://sraindustries.in/services/${service.id}` },
+        ],
+      },
+      {
+        '@type': 'Service',
+        name: service.title,
+        description: service.shortOverview,
+        provider: {
+          '@id': 'https://sraindustries.in/#organization',
+        },
+        areaServed: 'IN',
+      },
+      ...(service.hasBmSeries
+        ? bmSeriesComparison.map((m) => ({
+            '@type': 'Product',
+            name: `${m.model} Raymond Roller Mill`,
+            description: `${m.model} Raymond-type roller mill (${m.rollerConfiguration}, ${m.rollSize} roll, ${m.bullRingSize} bull ring, ${m.capacity}) manufactured by SRA Industries, Salem.`,
+            brand: { '@type': 'Brand', name: 'SRA Industries' },
+            manufacturer: { '@id': 'https://sraindustries.in/#organization' },
+            additionalProperty: [
+              { '@type': 'PropertyValue', name: 'Roller Configuration', value: m.rollerConfiguration },
+              { '@type': 'PropertyValue', name: 'Roll Size', value: m.rollSize },
+              { '@type': 'PropertyValue', name: 'Bull Ring Size', value: m.bullRingSize },
+              { '@type': 'PropertyValue', name: 'Production Capacity', value: m.capacity },
+            ],
+          }))
+        : []),
+    ],
+  };
+
   return (
     <div className="py-16 sm:py-24 bg-[#FACC15]">
+      <Seo
+        title={`${service.title} | SRA Industries`}
+        description={service.shortOverview}
+        path={`/services/${service.id}`}
+        jsonLd={serviceSchema}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back Link */}
         <div className="mb-8">

@@ -12,7 +12,7 @@ export default function Footer() {
           
           {/* Company Brief with Text-Based SVG Logo */}
           <div className="lg:col-span-1 space-y-2.5">
-            <Link to="/" className="inline-block" title="SRA Industry Home">
+            <Link to="/" className="inline-block" title="SRA Industries Home">
               <SraLogo className="h-12 w-auto" variant="white" />
             </Link>
             <p className="text-[11px] text-[#FACC15] font-bold uppercase tracking-wider">

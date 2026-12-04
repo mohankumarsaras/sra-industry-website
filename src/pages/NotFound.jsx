@@ -1,12 +1,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, Home, Compass } from 'lucide-react';
+import Seo from '../components/common/Seo';
 import GlassCard from '../components/common/GlassCard';
 import Button from '../components/common/Button';
 
 export default function NotFound() {
   return (
     <div className="min-h-[75vh] flex items-center justify-center px-5 py-20 bg-[#FACC15]">
+      <Seo
+        title="Page Not Found (404) | SRA Industries"
+        description="The requested page on SRA Industries could not be found. Browse our BM Series Raymond roller mills and mineral grinding machinery."
+        path="/404"
+        robots="noindex, follow"
+      />
       <div className="max-w-xl w-full">
         <GlassCard className="text-center p-8 sm:p-12">
           

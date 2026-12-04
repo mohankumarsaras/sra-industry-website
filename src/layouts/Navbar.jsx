@@ -36,7 +36,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
           
           {/* Text-Based SVG Logo */}
-          <Link to="/" className="flex items-center group" title="SRA Industry Home">
+          <Link to="/" className="flex items-center group" title="SRA Industries Home">
             <SraLogo className="h-11 sm:h-12 w-auto transition-transform duration-300 group-hover:scale-105" variant="black" />
           </Link>
 

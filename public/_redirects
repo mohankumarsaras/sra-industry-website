@@ -1,0 +1,13 @@
+# Cloudflare Pages: serve prerendered HTML for known routes, real 404 for unknown routes
+/ /index.html 200
+/services /services/index.html 200
+/services/raymond-roller-mills /services/raymond-roller-mills/index.html 200
+/services/jaw-crushers /services/jaw-crushers/index.html 200
+/services/vibrators /services/vibrators/index.html 200
+/services/ball-mills /services/ball-mills/index.html 200
+/services/screeners /services/screeners/index.html 200
+/services/conveyors /services/conveyors/index.html 200
+/services/erection-commissioning /services/erection-commissioning/index.html 200
+/about /about/index.html 200
+/contact /contact/index.html 200
+/* /404.html 404

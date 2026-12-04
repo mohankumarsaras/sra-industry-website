@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Building2, ArrowRight, CheckCircle2, ShieldCheck, X, Phone, Mail, MapPin } from 'lucide-react';
 import { companyDetails, catalogueGallery } from '../data/companyData';
+import Seo from '../components/common/Seo';
 import SectionHeading from '../components/common/SectionHeading';
 import GlassCard from '../components/common/GlassCard';
 import Button from '../components/common/Button';
@@ -32,8 +33,32 @@ export default function About() {
   const { openQuoteModal } = useQuoteModal();
   const [showProprietorModal, setShowProprietorModal] = useState(false);
 
+  const aboutSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        name: 'About SRA Industries',
+        url: 'https://sraindustries.in/about',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://sraindustries.in/' },
+          { '@type': 'ListItem', position: 2, name: 'About Us', item: 'https://sraindustries.in/about' },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="py-16 sm:py-24 bg-[#FACC15]">
+      <Seo
+        title="About SRA Industries | Grinding Machinery Salem"
+        description="Learn about SRA Industries in Salem, Tamil Nadu—our 20+ engineers, mineral processing know-how, and commitment to reliable grinding machinery."
+        path="/about"
+        jsonLd={aboutSchema}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeading
