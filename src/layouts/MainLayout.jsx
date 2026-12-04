@@ -11,9 +11,9 @@ export default function MainLayout() {
 
   return (
     <QuoteModalProvider>
-      <div className="flex flex-col min-h-screen bg-black text-[#F6F7F8]">
+      <div className="bg-[#FACC15] text-black">
         <Navbar />
-        <main className="flex-grow">
+        <main>
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}

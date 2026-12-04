@@ -1,11 +1,7 @@
 import React from 'react';
 
 /**
- * Primary & Secondary Button following the SRA Industries Design System:
- * - Pill-shaped (9999px)
- * - Primary: #000080 navy background, #FFFFFF text, flat (no shadow)
- * - Secondary / Outline: #FFFFFF text on #101218 / transparent with 1px border
- * - Focus: dotted thin outline
+ * Rounded Button with clear shadows for Yellow, Black & White theme
  */
 export default function Button({
   children,
@@ -17,26 +13,33 @@ export default function Button({
   ...props
 }) {
   const baseStyles =
-    'relative inline-flex items-center justify-center font-normal rounded-full transition-colors duration-200 focus:outline-none focus-visible:outline-dotted focus-visible:outline-1 cursor-pointer whitespace-nowrap shrink-0';
+    'relative inline-flex items-center justify-center font-bold rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 cursor-pointer whitespace-nowrap shrink-0';
 
   const variants = {
+    // Primary: Solid Black button with crisp White text and clear shadow
     primary:
-      'bg-[#000080] hover:bg-[#192B70] text-white border-0',
-    accent:
-      'bg-[#4175FC] hover:bg-[#2F63EB] text-white border-0',
+      'bg-black hover:bg-neutral-800 text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5',
+
+    // Secondary: Pure White highlight button with Black text and clear shadow
     secondary:
-      'bg-[#101218] hover:bg-[#1F1F1F] text-white border border-[#1F1F1F] hover:border-[#4175FC]',
+      'bg-white hover:bg-neutral-50 text-black shadow-md hover:shadow-lg hover:-translate-y-0.5 border border-black/10',
+
+    // Outline: Black border with white hover
     outline:
-      'bg-transparent hover:bg-[#000080] text-white border border-white/30 hover:border-[#000080]',
+      'bg-transparent hover:bg-white text-black border-2 border-black shadow-sm hover:shadow-md',
+
+    // Ghost
     ghost:
-      'bg-transparent text-white/70 hover:text-white hover:bg-[#101218]',
+      'bg-transparent text-black hover:bg-white/60',
   };
 
   const sizes = {
-    sm: 'text-[14px] px-5 py-2.5 min-h-[40px] gap-2',
-    md: 'text-[15px] px-[30px] py-[14px] min-h-[43px] leading-none gap-2.5',
-    lg: 'text-[15px] px-8 py-4 min-h-[48px] leading-none gap-2.5',
+    sm: 'text-xs sm:text-sm px-5 py-2.5 gap-2',
+    md: 'text-sm sm:text-base px-6 py-3 gap-2.5',
+    lg: 'text-base sm:text-lg px-8 py-3.5 gap-2.5',
   };
+
+  const isPrimary = variant === 'primary';
 
   return (
     <button
@@ -45,11 +48,11 @@ export default function Button({
     >
       <span className="inline-flex items-center justify-center gap-2 w-full text-center">
         {Icon && iconPosition === 'left' && (
-          <Icon className="w-4 h-4 shrink-0 text-white" />
+          <Icon className={`w-4 h-4 shrink-0 ${isPrimary ? 'text-white' : 'text-black'}`} />
         )}
-        <span className="text-white truncate">{children}</span>
+        <span className={`truncate ${isPrimary ? 'text-white' : 'text-black'}`}>{children}</span>
         {Icon && iconPosition === 'right' && (
-          <Icon className="w-4 h-4 shrink-0 text-white transition-transform group-hover:translate-x-0.5" />
+          <Icon className={`w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 ${isPrimary ? 'text-white' : 'text-black'}`} />
         )}
       </span>
     </button>

@@ -2,53 +2,42 @@
 
 @layer base {
   :root {
-    --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    --color-primary: #000080;
-    --color-accent: #4175FC;
-    --color-canvas: #000000;
-    --color-surface-alt: #101218;
-    --color-border: #1F1F1F;
-    --color-ink: #FFFFFF;
-    --color-body: #F6F7F8;
-    --color-muted: #494B51;
+    --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  html, body {
+    overflow-x: clip;
   }
 
   body {
     font-family: var(--font-sans);
-    font-weight: 400;
+    font-weight: 500;
     font-size: 15px;
-    line-height: 1.86;
-    color: #F6F7F8;
-    background-color: #000000;
+    line-height: 1.75;
+    color: #000000;
+    background-color: #FACC15;
     min-height: 100vh;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-    font-weight: 700;
-    letter-spacing: 0px;
-    color: #FFFFFF;
-  }
-
-  a:focus-visible,
-  button:focus-visible {
-    outline: dotted thin #FFFFFF;
-    outline-offset: 2px;
+    font-weight: 800;
+    color: #000000;
   }
 }
 
-/* Industrial Dark Surface Cards (Sharp 0px corners, flat color-blocking) */
-.industrial-card {
-  background-color: #101218;
-  border: 1px solid #1F1F1F;
-  border-radius: 0px;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+/* Smooth Rounded White Highlight Cards with Clear Shadows */
+.yellow-theme-card {
+  background-color: #FFFFFF;
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.14), 0 4px 12px -2px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.industrial-card-interactive:hover {
-  border-color: #4175FC;
-  background-color: #141720;
+.yellow-theme-card-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.2), 0 8px 16px -4px rgba(0, 0, 0, 0.1);
 }
 
 /* Scrollbar */
@@ -56,11 +45,12 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #FACC15;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1F1F1F;
+  background: #000000;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #4175FC;
+  background: #27272A;
 }

@@ -28,18 +28,18 @@ export default function StatisticsSection() {
   ];
 
   return (
-    <section className="py-14 sm:py-20 bg-black border-b border-[#1F1F1F]">
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-8">
+    <section className="py-16 sm:py-20 bg-[#FACC15]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#101218] text-[#4175FC] text-[13px] font-bold uppercase tracking-wider mb-3 border border-[#1F1F1F]">
-            <Activity className="w-3.5 h-3.5 text-[#4175FC]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-black text-xs font-bold uppercase tracking-wider mb-3 shadow-md">
+            <Activity className="w-3.5 h-3.5 text-black" />
             BM Series Technical Scope
           </div>
-          <h2 className="text-[28px] sm:text-[34px] font-bold text-white uppercase leading-[1.2]">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-black uppercase leading-tight">
             Verified Catalogue Engineering Parameters
           </h2>
-          <p className="text-[15px] text-[#F6F7F8]/70 mt-3 font-normal">
+          <p className="text-base text-black/80 mt-3 font-medium">
             Exact machine parameters as manufactured and supplied by SRA Industries.
           </p>
         </div>
@@ -55,14 +55,14 @@ export default function StatisticsSection() {
             >
               <GlassCard className="text-center h-full flex flex-col justify-between py-8 px-6">
                 <div>
-                  <span className="block text-[26px] sm:text-[30px] font-bold text-white mb-2">
+                  <span className="block text-2xl sm:text-3xl font-extrabold text-black mb-2">
                     {item.metric}
                   </span>
-                  <span className="block text-[13px] font-bold text-[#4175FC] uppercase tracking-wider mb-2">
+                  <span className="block text-xs font-bold text-black/75 uppercase tracking-wider mb-2">
                     {item.label}
                   </span>
                 </div>
-                <p className="text-[14px] text-[#F6F7F8]/70 leading-[1.6] pt-3 border-t border-[#1F1F1F]">
+                <p className="text-xs text-black/75 leading-relaxed pt-3 border-t border-black/10 font-medium">
                   {item.detail}
                 </p>
               </GlassCard>

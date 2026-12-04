@@ -7,8 +7,8 @@ import { typicalApplications } from '../data/companyData';
 
 export default function WhyChooseUsSection() {
   return (
-    <section className="py-14 sm:py-20 bg-[#101218] border-b border-[#1F1F1F]">
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
+    <section className="py-16 sm:py-20 bg-[#EAB308]/60">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeading
           badge="Industrial Use Cases"
           title="Typical Applications"
@@ -25,21 +25,21 @@ export default function WhyChooseUsSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
             >
-              <GlassCard interactive className="h-full flex flex-col justify-between p-8 bg-black">
+              <GlassCard interactive className="h-full flex flex-col justify-between p-8">
                 <div>
-                  <div className="w-12 h-12 bg-[#000080] text-white flex items-center justify-center mb-6">
+                  <div className="w-12 h-12 rounded-2xl bg-[#FACC15] text-black flex items-center justify-center mb-6 shadow-md">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h3 className="text-[20px] font-bold text-white mb-3">
+                  <h3 className="text-xl font-extrabold text-black mb-3">
                     {app.title}
                   </h3>
-                  <p className="text-[15px] text-[#F6F7F8]/75 leading-[1.86] font-normal">
+                  <p className="text-sm text-black/80 leading-relaxed font-medium">
                     {app.desc}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#1F1F1F]">
-                  <span className="text-[12px] font-bold text-[#4175FC] uppercase tracking-wider">
+                <div className="mt-6 pt-4 border-t border-black/10">
+                  <span className="text-xs font-bold text-black uppercase tracking-wider">
                     BM Series Application
                   </span>
                 </div>

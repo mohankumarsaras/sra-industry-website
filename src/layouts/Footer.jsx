@@ -1,32 +1,29 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Globe, ShieldCheck } from 'lucide-react';
-import { companyDetails, navigationLinks } from '../data/companyData';
+import { companyDetails, navigationLinks, servicesCatalog } from '../data/companyData';
+import SraLogo from '../components/common/SraLogo';
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[#101218] text-[#F6F7F8]/80 border-t border-[#1F1F1F] mt-auto">
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+    <footer className="bg-black text-white rounded-t-3xl shadow-[0_-10px_30px_rgba(0,0,0,0.15)]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           
-          {/* Company Brief with Primary PNG Logo */}
-          <div className="lg:col-span-1 space-y-4">
-            <Link to="/" className="inline-block" title="SRA Industries Home">
-              <img
-                src="/sra-logo-white-transparent.png"
-                alt="SRA Industries Primary Logo"
-                className="h-12 w-auto object-contain"
-              />
+          {/* Company Brief with Text-Based SVG Logo */}
+          <div className="lg:col-span-1 space-y-2.5">
+            <Link to="/" className="inline-block" title="SRA Industry Home">
+              <SraLogo className="h-12 w-auto" variant="white" />
             </Link>
-            <p className="text-[14px] text-[#4175FC] font-bold uppercase tracking-wider">
+            <p className="text-[11px] text-[#FACC15] font-bold uppercase tracking-wider">
               {companyDetails.seriesName} • {companyDetails.tagline}
             </p>
-            <p className="text-[15px] text-[#F6F7F8]/70 leading-[1.86]">
+            <p className="text-xs text-white/80 leading-relaxed">
               {companyDetails.description}
             </p>
-            <div className="pt-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-black border border-[#1F1F1F] text-[13px] text-white">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#4175FC]" />
+            <div className="pt-1">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-black text-[11px] font-bold shadow-sm">
+                <ShieldCheck className="w-3.5 h-3.5 text-black" />
                 GSTIN: {companyDetails.gstin}
               </span>
             </div>
@@ -34,17 +31,17 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-[14px] font-bold uppercase tracking-wider text-white mb-5">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#FACC15] mb-3">
               Quick Navigation
             </h4>
-            <ul className="space-y-3 text-[15px]">
+            <ul className="space-y-2 text-xs">
               {navigationLinks.map((link) => (
                 <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="text-white/62 hover:text-white transition-colors inline-flex items-center gap-2"
+                    className="text-white/80 hover:text-[#FACC15] transition-colors inline-flex items-center gap-2 font-medium"
                   >
-                    <span className="w-1.5 h-1.5 bg-[#4175FC]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FACC15]" />
                     {link.name}
                   </Link>
                 </li>
@@ -52,66 +49,68 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Machine Models */}
+          {/* First 4 Services + More */}
           <div>
-            <h4 className="text-[14px] font-bold uppercase tracking-wider text-white mb-5">
-              BM Series Models
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#FACC15] mb-3">
+              Our Services
             </h4>
-            <ul className="space-y-2.5 text-[15px] text-[#F6F7F8]/70">
-              <li className="flex justify-between border-b border-[#1F1F1F] pb-1.5">
-                <span className="font-bold text-white">BM3</span>
-                <span className="text-[14px] text-[#4175FC]">3 Rollers • 12"</span>
-              </li>
-              <li className="flex justify-between border-b border-[#1F1F1F] pb-1.5">
-                <span className="font-bold text-white">BM4</span>
-                <span className="text-[14px] text-[#4175FC]">4 Rollers • 12"</span>
-              </li>
-              <li className="flex justify-between border-b border-[#1F1F1F] pb-1.5">
-                <span className="font-bold text-white">BM6</span>
-                <span className="text-[14px] text-[#4175FC]">3 Rollers • 20"</span>
-              </li>
-              <li className="flex justify-between border-b border-[#1F1F1F] pb-1.5">
-                <span className="font-bold text-white">BM8</span>
-                <span className="text-[14px] text-[#4175FC]">4 Rollers • 20"</span>
+            <ul className="space-y-2 text-xs text-white/80">
+              {servicesCatalog.slice(0, 4).map((service) => (
+                <li key={service.id} className="border-b border-white/10 pb-1.5">
+                  <Link
+                    to={`/services/${service.id}`}
+                    className="hover:text-[#FACC15] transition-colors font-semibold block"
+                  >
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
+              <li className="pt-1">
+                <Link
+                  to="/services"
+                  className="text-[#FACC15] hover:underline font-bold inline-flex items-center gap-1"
+                >
+                  More Services →
+                </Link>
               </li>
             </ul>
           </div>
 
           {/* Verified Official Contact Details */}
           <div>
-            <h4 className="text-[14px] font-bold uppercase tracking-wider text-white mb-5">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#FACC15] mb-5">
               Factory & Office
             </h4>
-            <ul className="space-y-3 text-[14px] text-[#F6F7F8]/80">
+            <ul className="space-y-3 text-sm text-white/85">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#4175FC] shrink-0 mt-1" />
-                <div className="leading-[1.6]">
+                <MapPin className="w-4 h-4 text-[#FACC15] shrink-0 mt-1" />
+                <div className="text-xs leading-relaxed">
                   <span className="text-white font-bold block">Office:</span>
                   {companyDetails.office}
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#4175FC] shrink-0 mt-1" />
-                <div className="leading-[1.6]">
+                <MapPin className="w-4 h-4 text-[#FACC15] shrink-0 mt-1" />
+                <div className="text-xs leading-relaxed">
                   <span className="text-white font-bold block">Factory:</span>
                   {companyDetails.factory}
                 </div>
               </li>
               <li className="flex items-center gap-2.5 pt-1">
-                <Phone className="w-4 h-4 text-[#4175FC] shrink-0" />
-                <a href={`tel:${companyDetails.mobile}`} className="font-bold text-white hover:text-[#4175FC]">
+                <Phone className="w-4 h-4 text-[#FACC15] shrink-0" />
+                <a href={`tel:${companyDetails.mobile}`} className="font-bold text-white hover:text-[#FACC15] text-xs">
                   {companyDetails.mobile}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#4175FC] shrink-0" />
-                <a href={`mailto:${companyDetails.email}`} className="text-white/80 hover:text-white">
+                <Mail className="w-4 h-4 text-[#FACC15] shrink-0" />
+                <a href={`mailto:${companyDetails.email}`} className="text-xs text-white/85 hover:text-[#FACC15]">
                   {companyDetails.email}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Globe className="w-4 h-4 text-[#4175FC] shrink-0" />
-                <span className="text-white/70">{companyDetails.website}</span>
+                <Globe className="w-4 h-4 text-[#FACC15] shrink-0" />
+                <span className="text-xs text-white/80">{companyDetails.website}</span>
               </li>
             </ul>
           </div>
@@ -119,7 +118,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-[#1F1F1F] text-[14px] text-white/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-6 pt-4 border-t border-white/15 text-xs text-white/75 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p>&copy; {new Date().getFullYear()} {companyDetails.name}. All rights reserved.</p>
           <p>GSTIN: {companyDetails.gstin} | Salem, Tamil Nadu, India</p>
         </div>

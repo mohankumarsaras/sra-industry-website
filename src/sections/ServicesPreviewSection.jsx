@@ -12,17 +12,17 @@ export default function ServicesPreviewSection() {
   const { openQuoteModal } = useQuoteModal();
 
   return (
-    <section className="py-14 sm:py-20 bg-black border-b border-[#1F1F1F]">
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-8">
+    <section className="py-16 sm:py-20 bg-[#FACC15]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeading
-          badge="Product Lineup"
-          title="BM Series – Raymond Roller Mill Models"
-          subtitle="Explore the 4 standardized machine configurations engineered for precise mineral grinding from pilot batches to large industrial output."
+          badge="Raymond Roller Grinding Machines"
+          title="BM Series – Model Comparison"
+          subtitle="Our Raymond Roller Grinding Machines are offered in 4 standardized BM Series configurations for precise mineral grinding from pilot batches to large industrial output."
           align="center"
         />
 
-        {/* Responsive Grid: 1 col on mobile, 2 on tablet, 4 on desktop */}
+        {/* Responsive Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
           {bmSeriesComparison.map((item, index) => (
             <motion.div
@@ -36,41 +36,41 @@ export default function ServicesPreviewSection() {
               <GlassCard interactive className="w-full flex flex-col justify-between p-6">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-[23px] font-bold text-white">
+                    <span className="text-2xl font-extrabold text-black">
                       {item.model}
                     </span>
-                    <span className="text-[12px] font-bold px-2.5 py-0.5 bg-[#000080] text-white">
+                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#FACC15] text-black shadow-sm">
                       {item.rollerConfiguration}
                     </span>
                   </div>
 
-                  <div className="space-y-3 text-[14px] mb-6">
-                    <div className="flex justify-between items-center border-b border-[#1F1F1F] pb-1.5">
-                      <span className="text-[#F6F7F8]/60">Roll Size:</span>
-                      <span className="font-bold text-white">{item.rollSize}</span>
+                  <div className="space-y-3 text-sm mb-6">
+                    <div className="flex justify-between items-center border-b border-black/10 pb-1.5">
+                      <span className="text-black/70 font-medium">Roll Size:</span>
+                      <span className="font-bold text-black">{item.rollSize}</span>
                     </div>
-                    <div className="flex justify-between items-center border-b border-[#1F1F1F] pb-1.5">
-                      <span className="text-[#F6F7F8]/60">Bull Ring Size:</span>
-                      <span className="font-bold text-white">{item.bullRingSize}</span>
+                    <div className="flex justify-between items-center border-b border-black/10 pb-1.5">
+                      <span className="text-black/70 font-medium">Bull Ring Size:</span>
+                      <span className="font-bold text-black">{item.bullRingSize}</span>
                     </div>
-                    <div className="flex justify-between items-center border-b border-[#1F1F1F] pb-1.5">
-                      <span className="text-[#F6F7F8]/60">Application:</span>
-                      <span className="font-bold text-white">{item.application}</span>
+                    <div className="flex justify-between items-center border-b border-black/10 pb-1.5">
+                      <span className="text-black/70 font-medium">Application:</span>
+                      <span className="font-bold text-black">{item.application}</span>
                     </div>
                   </div>
 
-                  <div className="p-3.5 bg-black border border-[#1F1F1F] mb-4">
-                    <span className="text-[11px] text-[#4175FC] uppercase tracking-wider block mb-1 font-bold">
+                  <div className="p-3.5 rounded-xl bg-[#FACC15] shadow-sm mb-4">
+                    <span className="text-[11px] text-black/80 uppercase tracking-wider block mb-1 font-bold">
                       Production Capacity
                     </span>
-                    <span className="text-[15px] font-bold text-white block">
+                    <span className="text-sm font-extrabold text-black block">
                       {item.capacity}
                     </span>
                   </div>
                 </div>
 
                 <div className="mt-auto pt-2">
-                  <p className="text-[13px] text-[#F6F7F8]/65 mb-4 min-h-[2rem] flex items-center">
+                  <p className="text-xs text-black/75 mb-4 min-h-[2rem] flex items-center font-medium">
                     {item.popularFor}
                   </p>
                   <Button
@@ -89,8 +89,8 @@ export default function ServicesPreviewSection() {
         </div>
 
         {/* Capacity Disclaimer Note */}
-        <div className="p-4 sm:p-5 bg-[#101218] border border-[#1F1F1F] text-[14px] text-[#F6F7F8]/75 leading-[1.86] text-center max-w-4xl mx-auto mb-10">
-          <span className="font-bold text-white">Note: </span>
+        <div className="p-5 rounded-2xl bg-white shadow-md text-sm text-black/85 leading-relaxed text-center max-w-4xl mx-auto mb-10 font-medium">
+          <span className="font-bold text-black">Note: </span>
           {capacityDisclaimer}
         </div>
 

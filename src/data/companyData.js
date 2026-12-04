@@ -2,8 +2,8 @@
 
 export const navigationLinks = [
   { name: 'Home', path: '/' },
+  { name: 'Services', path: '/services' },
   { name: 'About Us', path: '/about' },
-  { name: 'BM Series Machines', path: '/services' },
   { name: 'Contact', path: '/contact' },
 ];
 
@@ -129,5 +129,127 @@ export const catalogueGallery = [
     caption: 'Overview of commercial mineral pulverizing plant utilizing Raymond roller mill system',
     image: '/catalogue/image3.jpg',
     tag: 'Commercial Plant',
+  },
+];
+
+export const servicesCatalog = [
+  {
+    id: 'raymond-roller-mills',
+    number: 'Service 01',
+    title: 'Raymond Roller Grinding Machines',
+    shortOverview:
+      'Complete BM Series Raymond-type roller mills (BM3, BM4, BM6, BM8) engineered for high-efficiency industrial mineral grinding from 100 kg/hr to 12 tons/hr.',
+    fullDescription:
+      'SRA Industries manufactures and supplies heavy-duty BM Series Raymond-type roller grinding machines tailored for industrial mineral pulverizing. Available in 3-roller and 4-roller configurations with precision-machined gear assemblies and wear-resistant bull rings, our mills deliver consistent particle fineness across diverse mineral hardness levels.',
+    keyFeatures: [
+      'BM3, BM4, BM6, and BM8 standardized configurations',
+      '12-inch and 20-inch heavy-duty roller sizes',
+      '880 mm to 1700 mm bull ring diameters',
+      'Adjustable classifier for controlled mesh fineness',
+    ],
+    applications: ['Calcite', 'Barite', 'Limestone', 'Dolomite', 'Magnesite', 'Bentonite'],
+    hasBmSeries: true,
+  },
+  {
+    id: 'jaw-crushers',
+    number: 'Service 02',
+    title: 'Jaw Crushers',
+    shortOverview:
+      'Heavy-duty primary crushing systems built for reducing hard, abrasive run-of-mine minerals into uniform feed sizes.',
+    fullDescription:
+      'Our jaw crushers are engineered for reliable primary size reduction in mineral processing plants. Built with rugged cast frames and replaceable manganese steel jaw plates, they prepare raw mineral lumps into consistent feed sizes suitable for downstream roller mills and ball mills.',
+    keyFeatures: [
+      'Deep symmetrical crushing chamber for high throughput',
+      'Heavy-duty manganese steel jaw plates',
+      'Simple mechanical adjustment for discharge size',
+      'Low maintenance and high operational reliability',
+    ],
+    applications: ['Limestone', 'Iron Ore', 'Quartz', 'Magnesite', 'Granite & Basalt'],
+    hasBmSeries: false,
+  },
+  {
+    id: 'vibrators',
+    number: 'Service 03',
+    title: 'Vibrators',
+    shortOverview:
+      'Precision-engineered vibratory feeders and industrial vibrators for smooth, controlled bulk material flow.',
+    fullDescription:
+      'SRA Industries supplies industrial vibrators and vibratory feeders designed to regulate material flow from hoppers and silos into crushers, mills, and screeners. Consistent feed control prevents overloading and maximizes grinding efficiency.',
+    keyFeatures: [
+      'Uniform and controllable material feed rate',
+      'Heavy-duty spring suspension and drive assembly',
+      'Compact footprint for easy plant integration',
+      'Continuous-duty operation for 24/7 plants',
+    ],
+    applications: ['Hopper Discharge', 'Mill Feeding', 'Crusher Feeding', 'Bulk Mineral Handling'],
+    hasBmSeries: false,
+  },
+  {
+    id: 'ball-mills',
+    number: 'Service 04',
+    title: 'Ball Mills',
+    shortOverview:
+      'Industrial ball mills for continuous fine and ultrafine grinding of hard minerals and ores.',
+    fullDescription:
+      'Our ball mills are designed for continuous grinding operations requiring fine particle size distribution. Suitable for both dry and wet mineral processing circuits, they are built with heavy-duty liners, precision girth gears, and reliable drive systems.',
+    keyFeatures: [
+      'Heavy-duty shell with replaceable wear liners',
+      'Precision-machined girth gear and pinion drive',
+      'Suitable for hard and abrasive mineral feeds',
+      'Configurable for open or closed-circuit grinding',
+    ],
+    applications: ['Iron Ore', 'Quartz', 'Feldspar', 'Silica', 'Industrial Minerals'],
+    hasBmSeries: false,
+  },
+  {
+    id: 'screeners',
+    number: 'Service 05',
+    title: 'Screeners',
+    shortOverview:
+      'High-efficiency vibrating screeners for accurate particle size separation, grading, and classification.',
+    fullDescription:
+      'SRA Industries manufactures and supplies multi-deck vibrating screeners engineered for sharp particle size separation. Ideal for scalping oversized lumps before grinding or grading finished mineral powders into exact commercial mesh fractions.',
+    keyFeatures: [
+      'Single and multi-deck screening configurations',
+      'Quick-change mesh frames for minimal downtime',
+      'Balanced vibration for clean, clog-free separation',
+      'Dust-tight enclosure options for fine powders',
+    ],
+    applications: ['Particle Grading', 'Scalping', 'De-dusting', 'Mesh Classification'],
+    hasBmSeries: false,
+  },
+  {
+    id: 'conveyors',
+    number: 'Service 06',
+    title: 'Conveyors',
+    shortOverview:
+      'Rugged belt and screw conveyors for seamless bulk material transport across mineral processing plants.',
+    fullDescription:
+      'Our conveyor systems connect crushers, hoppers, mills, and packaging stations into a continuous, automated workflow. Engineered for dusty and abrasive mineral environments, they reduce manual handling and improve plant safety.',
+    keyFeatures: [
+      'Belt conveyors and screw conveyors tailored to plant layout',
+      'Heavy-duty rollers, idlers, and drive drums',
+      'Dust covers and skirtboards for clean operation',
+      'Custom lengths, widths, and incline angles',
+    ],
+    applications: ['Crusher-to-Mill Transfer', 'Powder Conveying', 'Bagging Line Feed', 'Stockpiling'],
+    hasBmSeries: false,
+  },
+  {
+    id: 'erection-commissioning',
+    number: 'Service 07',
+    title: 'Erection, Commissioning & Machine Running',
+    shortOverview:
+      'End-to-end on-site plant erection, mechanical alignment, commissioning, and operator training.',
+    fullDescription:
+      'Backed by 20+ experienced engineers with 100+ projects across India, SRA Industries provides complete on-site erection, commissioning, and machine running support. We ensure your grinding plant is properly aligned, tested under load, and handed over running at target capacity.',
+    keyFeatures: [
+      'Complete mechanical erection and foundation alignment',
+      'No-load and full-load trial runs',
+      'Classifier tuning for target mesh fineness',
+      'Hands-on operator training and maintenance guidance',
+    ],
+    applications: ['New Plant Setup', 'Mill Overhaul', 'Capacity Optimization', 'Turnkey Handover'],
+    hasBmSeries: false,
   },
 ];
